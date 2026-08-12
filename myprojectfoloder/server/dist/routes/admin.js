@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../middleware/auth");
+const adminController_1 = require("../controllers/adminController");
+const router = (0, express_1.Router)();
+router.use(auth_1.protect, (0, auth_1.authorize)(['ADMIN']));
+router.get('/dashboard', adminController_1.dashboard);
+router.put('/company/:id/verify', adminController_1.verifyCompany);
+router.put('/job/:id', adminController_1.manageJob);
+exports.default = router;

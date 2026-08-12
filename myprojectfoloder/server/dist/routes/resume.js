@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const auth_1 = require("../middleware/auth");
+const resumeController_1 = require("../controllers/resumeController");
+const router = (0, express_1.Router)();
+router.use(auth_1.protect);
+router.get('/', (0, auth_1.authorize)(['JOB_SEEKER']), resumeController_1.getResume);
+router.post('/', (0, auth_1.authorize)(['JOB_SEEKER']), resumeController_1.saveResume);
+router.put('/', (0, auth_1.authorize)(['JOB_SEEKER']), resumeController_1.saveResume);
+exports.default = router;
